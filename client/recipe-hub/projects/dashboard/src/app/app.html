@@ -1,0 +1,127 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <h1 class="text-3xl font-bold text-gray-900">🍽️ Recipe Hub</h1>
+      <p class="text-sm text-gray-600 mt-1">Discover delicious recipes from around the world</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto">
+    <!-- Loading State -->
+    <div *ngIf="loading()" class="flex justify-center items-center min-h-[600px]">
+      <div class="text-center">
+        <div class="inline-block animate-spin">
+          <svg class="w-12 h-12 text-blue-500" fill="none" viewBox="0 0 24 24">
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+            ></circle>
+            <path
+              class="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+            ></path>
+          </svg>
+        </div>
+        <p class="mt-4 text-gray-600 font-semibold">Loading recipes...</p>
+      </div>
+    </div>
+
+    <!-- Carousel View -->
+    <div *ngIf="!loading() && viewMode() === 'carousel'" class="py-8 px-4">
+      <!-- View Toggle -->
+      <div class="flex justify-center mb-8">
+        <div class="flex gap-2">
+          <button
+            (click)="toggleViewMode()"
+            [class.bg-blue-500]="viewMode() === 'carousel'"
+            [class.bg-gray-200]="viewMode() !== 'carousel'"
+            [class.text-white]="viewMode() === 'carousel'"
+            [class.text-gray-700]="viewMode() !== 'carousel'"
+            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md"
+            title="Carousel View"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+            </svg>
+          </button>
+          <button
+            (click)="toggleViewMode()"
+            [class.bg-blue-500]="viewMode() === 'list'"
+            [class.bg-gray-200]="viewMode() !== 'list'"
+            [class.text-white]="viewMode() === 'list'"
+            [class.text-gray-700]="viewMode() !== 'list'"
+            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md"
+            title="List View"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M3 13h8v-2H3v2zm0 4h8v-2H3v2zm0-8h8V7H3v2zm10 0h8V7h-8v2zm0 4h8v-2h-8v2zm0 4h8v-2h-8v2z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <app-recipe-carousel [recipes]="recipes"></app-recipe-carousel>
+    </div>
+
+    <!-- List View -->
+    <div *ngIf="!loading() && viewMode() === 'list'" class="py-8 px-4">
+      <!-- View Toggle -->
+      <div class="flex justify-center mb-8">
+        <div class="flex gap-2">
+          <button
+            (click)="toggleViewMode()"
+            [class.bg-blue-500]="viewMode() === 'carousel'"
+            [class.bg-gray-200]="viewMode() !== 'carousel'"
+            [class.text-white]="viewMode() === 'carousel'"
+            [class.text-gray-700]="viewMode() !== 'carousel'"
+            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md"
+            title="Carousel View"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+            </svg>
+          </button>
+          <button
+            (click)="toggleViewMode()"
+            [class.bg-blue-500]="viewMode() === 'list'"
+            [class.bg-gray-200]="viewMode() !== 'list'"
+            [class.text-white]="viewMode() === 'list'"
+            [class.text-gray-700]="viewMode() !== 'list'"
+            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md"
+            title="List View"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M3 13h8v-2H3v2zm0 4h8v-2H3v2zm0-8h8V7H3v2zm10 0h8V7h-8v2zm0 4h8v-2h-8v2zm0 4h8v-2h-8v2z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <app-recipe-list [recipes]="recipes"></app-recipe-list>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading() && recipes().length === 0" class="flex justify-center items-center min-h-[600px]">
+      <div class="text-center">
+        <p class="text-2xl text-gray-600">No recipes found</p>
+        <p class="text-gray-500 mt-2">Try loading recipes again</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <p class="text-center text-gray-600 text-sm">
+        © 2025 Recipe Hub. All rights reserved. Made with ❤️ by Kevin
+      </p>
+    </div>
+  </footer>
+</div>
+
+<router-outlet />
