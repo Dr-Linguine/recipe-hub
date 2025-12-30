@@ -1,3 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+
+@theme {  
+    --color-green-grey-500: oklch(0.5765 0.1011 147.18);
+    --color-green-white-500: oklch(0.7641 0.0977 149.55);
+    --color-orange-grey-500: oklch(0.5765 0.1579 65.65);
+    --color-orange-white-500: oklch(0.7819 0.1103 65.91);
+}
+
+/* Enable dark mode support */
+@supports (color-scheme: dark) {
+  :root {
+    color-scheme: light dark;
+  }
+}

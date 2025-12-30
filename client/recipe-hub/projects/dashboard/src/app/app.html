@@ -1,9 +1,11 @@
-<div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
   <!-- Header -->
-  <header class="bg-white shadow-sm sticky top-0 z-10">
+  <header class="bg-white dark:bg-gray-800 shadow-sm dark:shadow-gray-900 sticky top-0 z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <h1 class="text-3xl font-bold text-gray-900">🍽️ Recipe Hub</h1>
-      <p class="text-sm text-gray-600 mt-1">Discover delicious recipes from around the world</p>
+      <div id="page-title" class="flex gap-2 text-3xl font-bold">
+        <h1 class="text-green-grey-500 dark:text-green-white-500">Recipe</h1>
+        <h1 class="text-orange-grey-500 dark:text-orange-white-500">Hub</h1>
+      </div>
     </div>
   </header>
 
@@ -29,7 +31,7 @@
             ></path>
           </svg>
         </div>
-        <p class="mt-4 text-gray-600 font-semibold">Loading recipes...</p>
+        <p class="mt-4 text-gray-600 dark:text-gray-300 font-semibold">Loading recipes...</p>
       </div>
     </div>
 
@@ -42,9 +44,12 @@
             (click)="toggleViewMode()"
             [class.bg-blue-500]="viewMode() === 'carousel'"
             [class.bg-gray-200]="viewMode() !== 'carousel'"
+            [class.dark:bg-blue-600]="viewMode() === 'carousel'"
+            [class.dark:bg-gray-700]="viewMode() !== 'carousel'"
             [class.text-white]="viewMode() === 'carousel'"
             [class.text-gray-700]="viewMode() !== 'carousel'"
-            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md"
+            [class.dark:text-gray-300]="viewMode() !== 'carousel'"
+            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
             title="Carousel View"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -55,9 +60,12 @@
             (click)="toggleViewMode()"
             [class.bg-blue-500]="viewMode() === 'list'"
             [class.bg-gray-200]="viewMode() !== 'list'"
+            [class.dark:bg-blue-600]="viewMode() === 'list'"
+            [class.dark:bg-gray-700]="viewMode() !== 'list'"
             [class.text-white]="viewMode() === 'list'"
             [class.text-gray-700]="viewMode() !== 'list'"
-            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md"
+            [class.dark:text-gray-300]="viewMode() !== 'list'"
+            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
             title="List View"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -78,9 +86,12 @@
             (click)="toggleViewMode()"
             [class.bg-blue-500]="viewMode() === 'carousel'"
             [class.bg-gray-200]="viewMode() !== 'carousel'"
+            [class.dark:bg-blue-600]="viewMode() === 'carousel'"
+            [class.dark:bg-gray-700]="viewMode() !== 'carousel'"
             [class.text-white]="viewMode() === 'carousel'"
             [class.text-gray-700]="viewMode() !== 'carousel'"
-            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md"
+            [class.dark:text-gray-300]="viewMode() !== 'carousel'"
+            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
             title="Carousel View"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -91,9 +102,12 @@
             (click)="toggleViewMode()"
             [class.bg-blue-500]="viewMode() === 'list'"
             [class.bg-gray-200]="viewMode() !== 'list'"
+            [class.dark:bg-blue-600]="viewMode() === 'list'"
+            [class.dark:bg-gray-700]="viewMode() !== 'list'"
             [class.text-white]="viewMode() === 'list'"
             [class.text-gray-700]="viewMode() !== 'list'"
-            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md"
+            [class.dark:text-gray-300]="viewMode() !== 'list'"
+            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
             title="List View"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -108,16 +122,16 @@
     <!-- Empty State -->
     <div *ngIf="!loading() && recipes().length === 0" class="flex justify-center items-center min-h-[600px]">
       <div class="text-center">
-        <p class="text-2xl text-gray-600">No recipes found</p>
-        <p class="text-gray-500 mt-2">Try loading recipes again</p>
+        <p class="text-2xl text-gray-600 dark:text-gray-300">No recipes found</p>
+        <p class="text-gray-500 dark:text-gray-400 mt-2">Try loading recipes again</p>
       </div>
     </div>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-gray-200 mt-12">
+  <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <p class="text-center text-gray-600 text-sm">
+      <p class="text-center text-gray-600 dark:text-gray-300 text-sm">
         © 2025 Recipe Hub. All rights reserved. Made with ❤️ by Kevin
       </p>
     </div>

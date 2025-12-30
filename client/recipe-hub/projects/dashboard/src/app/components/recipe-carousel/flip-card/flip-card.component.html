@@ -7,7 +7,7 @@
   >
     <!-- Front of card -->
     <div
-      class="absolute w-full h-full bg-white rounded-lg shadow-lg p-5 flex flex-col justify-between overflow-hidden"
+      class="absolute w-full h-full bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900 p-5 flex flex-col justify-between overflow-hidden"
       [style.backfaceVisibility]="'hidden'"
     >
       <div class="flex-shrink-0 overflow-hidden">
@@ -16,30 +16,30 @@
           [alt]="recipe.name"
           class="w-full h-40 object-cover rounded-lg mb-3"
         />
-        <h2 class="text-xl font-bold text-gray-900 mb-1 line-clamp-2">{{ recipe.name }}</h2>
-        <p class="text-xs text-gray-600 mb-3">{{ recipe.restaurantName }}</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-1 line-clamp-2">{{ recipe.name }}</h2>
+        <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">{{ recipe.restaurantName }}</p>
       </div>
 
       <div class="space-y-1.5 flex-1">
         <div class="flex justify-between items-center">
-          <span class="text-xs font-semibold text-gray-700">Rating:</span>
+          <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Rating:</span>
           <div class="flex items-center gap-0.5">
             <span class="text-yellow-400 text-sm">★</span>
-            <span class="font-bold text-gray-900 text-sm">{{ recipe.rating }}</span>
+            <span class="font-bold text-gray-900 dark:text-white text-sm">{{ recipe.rating }}</span>
           </div>
         </div>
         <div class="flex justify-between items-center">
-          <span class="text-xs font-semibold text-gray-700">Time:</span>
-          <span class="text-gray-900 text-sm">{{ recipe.cookTime }} min</span>
+          <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Time:</span>
+          <span class="text-gray-900 dark:text-white text-sm">{{ recipe.cookTime }} min</span>
         </div>
         <div class="flex justify-between items-center">
-          <span class="text-xs font-semibold text-gray-700">Difficulty:</span>
+          <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Difficulty:</span>
           <span
             class="px-2 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap"
             [ngClass]="{
-              'bg-green-100 text-green-800': recipe.difficulty === 'Easy',
-              'bg-yellow-100 text-yellow-800': recipe.difficulty === 'Medium',
-              'bg-red-100 text-red-800': recipe.difficulty === 'Hard'
+              'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100': recipe.difficulty === 'Easy',
+              'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100': recipe.difficulty === 'Medium',
+              'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100': recipe.difficulty === 'Hard'
             }"
           >
             {{ recipe.difficulty }}
@@ -47,12 +47,12 @@
         </div>
       </div>
 
-      <div class="text-xs text-gray-400 mt-2 text-center flex-shrink-0">Click to flip</div>
+      <div class="text-xs text-gray-400 dark:text-gray-500 mt-2 text-center flex-shrink-0">Click to flip</div>
     </div>
 
     <!-- Back of card -->
     <div
-      class="absolute w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg shadow-lg p-5 flex flex-col justify-between text-white overflow-hidden"
+      class="absolute w-full h-full bg-gradient-to-br from-blue-500 dark:from-blue-700 to-purple-600 dark:to-purple-800 rounded-lg shadow-lg dark:shadow-gray-900 p-5 flex flex-col justify-between text-white overflow-hidden"
       [style.transform]="'rotateY(180deg)'"
       [style.backfaceVisibility]="'hidden'"
     >
