@@ -12,7 +12,6 @@ const recipes = [
   {
     id: '1',
     name: 'Spaghetti Carbonara',
-    restaurantName: 'Bella Italia',
     cuisine: 'Italian',
     rating: 4.8,
     cookTime: 20,
@@ -26,7 +25,6 @@ const recipes = [
   {
     id: '2',
     name: 'Pad Thai',
-    restaurantName: 'Thai Garden',
     cuisine: 'Thai',
     rating: 4.6,
     cookTime: 15,
@@ -40,7 +38,6 @@ const recipes = [
   {
     id: '3',
     name: 'Margherita Pizza',
-    restaurantName: 'Pizzeria Napoli',
     cuisine: 'Italian',
     rating: 4.7,
     cookTime: 25,
@@ -54,7 +51,6 @@ const recipes = [
   {
     id: '4',
     name: 'Beef Tacos',
-    restaurantName: 'Taco Fiesta',
     cuisine: 'Mexican',
     rating: 4.5,
     cookTime: 18,
@@ -68,7 +64,6 @@ const recipes = [
   {
     id: '5',
     name: 'Salmon Teriyaki',
-    restaurantName: 'Sakura Sushi',
     cuisine: 'Japanese',
     rating: 4.9,
     cookTime: 22,
@@ -82,7 +77,6 @@ const recipes = [
   {
     id: '6',
     name: 'Butter Chicken',
-    restaurantName: 'Curry House',
     cuisine: 'Indian',
     rating: 4.7,
     cookTime: 35,

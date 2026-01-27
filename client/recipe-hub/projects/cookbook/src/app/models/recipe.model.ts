@@ -1,7 +1,6 @@
 export interface Recipe {
   id: string;
   name: string;
-  restaurantName: string;
   cuisine: string;
   rating: number;
   cookTime: number;

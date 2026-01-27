@@ -82,7 +82,6 @@ export class AddRecipe {
     const recipeData = this.recipe();
     const recipeToSubmit: Omit<Recipe, 'id'> = {
       ...recipeData,
-      restaurantName: recipeData.restaurantName || 'Home Kitchen',
       rating: recipeData.rating || 0
     } as Omit<Recipe, 'id'>;
 

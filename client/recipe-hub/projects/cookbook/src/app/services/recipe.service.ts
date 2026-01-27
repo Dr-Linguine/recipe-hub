@@ -48,7 +48,6 @@ export class RecipeService {
 
     return (
       recipe.name.toLowerCase().includes(lowerQuery) ||
-      recipe.restaurantName.toLowerCase().includes(lowerQuery) ||
       recipe.cuisine.toLowerCase().includes(lowerQuery) ||
       recipe.description.toLowerCase().includes(lowerQuery) ||
       recipe.ingredients.some(ingredient => ingredient.toLowerCase().includes(lowerQuery))
@@ -59,7 +58,6 @@ export class RecipeService {
     return data.map(item => ({
       id: item.id,
       name: item.name,
-      restaurantName: item.restaurantName,
       cuisine: item.cuisine,
       rating: item.rating,
       cookTime: item.cookTime,
