@@ -6,26 +6,26 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "dashboard": {
+    "cookbook": {
       "projectType": "application",
       "schematics": {},
-      "root": "projects/dashboard",
-      "sourceRoot": "projects/dashboard/src",
+      "root": "projects/cookbook",
+      "sourceRoot": "projects/cookbook/src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "browser": "projects/dashboard/src/main.ts",
-            "tsConfig": "projects/dashboard/tsconfig.app.json",
+            "browser": "projects/cookbook/src/main.ts",
+            "tsConfig": "projects/cookbook/tsconfig.app.json",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/dashboard/public"
+                "input": "projects/cookbook/public"
               }
             ],
             "styles": [
-              "projects/dashboard/src/styles.css"
+              "projects/cookbook/src/styles.css"
             ]
           },
           "configurations": {
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "dashboard:build:production"
+              "buildTarget": "cookbook:build:production"
             },
             "development": {
-              "buildTarget": "dashboard:build:development"
+              "buildTarget": "cookbook:build:development"
             }
           },
           "defaultConfiguration": "development"

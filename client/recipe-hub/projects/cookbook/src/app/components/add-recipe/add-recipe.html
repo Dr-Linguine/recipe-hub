@@ -1,0 +1,214 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
+  <!-- Header -->
+  <header class="bg-white dark:bg-gray-800 shadow-sm dark:shadow-gray-900 sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex justify-between items-center">
+        <div class="flex gap-2 text-2xl font-bold">
+          <h1 class="text-green-grey-500 dark:text-green-white-500">Add New</h1>
+          <h1 class="text-orange-grey-500 dark:text-orange-white-500">Recipe</h1>
+        </div>
+        <button (click)="onCancel()"
+          class="px-4 py-2 text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Form -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <form (ngSubmit)="onSubmit()" class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+      <!-- Basic Information -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Recipe Name *
+          </label>
+          <input
+            id="name"
+            type="text"
+            [(ngModel)]="recipe().name"
+            name="name"
+            required
+            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            placeholder="Enter recipe name">
+        </div>
+
+        <div>
+          <label for="cuisine" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Cuisine *
+          </label>
+          <input
+            id="cuisine"
+            type="text"
+            [(ngModel)]="recipe().cuisine"
+            name="cuisine"
+            required
+            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+            placeholder="e.g., Italian, Mexican, Chinese">
+        </div>
+
+        <div>
+          <label for="difficulty" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Difficulty *
+          </label>
+          <select
+            id="difficulty"
+            [(ngModel)]="recipe().difficulty"
+            name="difficulty"
+            required
+            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cookTime" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Cook Time (minutes) *
+          </label>
+          <input
+            id="cookTime"
+            type="number"
+            [(ngModel)]="recipe().cookTime"
+            name="cookTime"
+            required
+            min="1"
+            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white">
+        </div>
+
+        <div>
+          <label for="servings" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Servings *
+          </label>
+          <input
+            id="servings"
+            type="number"
+            [(ngModel)]="recipe().servings"
+            name="servings"
+            required
+            min="1"
+            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white">
+        </div>
+      </div>
+
+      <!-- Image Upload -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          Recipe Image
+        </label>
+        <div class="flex items-center space-x-4">
+          <input
+            type="file"
+            accept="image/*"
+            (change)="onImageSelected($event)"
+            class="hidden"
+            id="image-upload">
+          <label for="image-upload"
+            class="cursor-pointer px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200">
+            Choose Image
+          </label>
+          @if (imagePreview()) {
+          <div class="w-20 h-20 rounded-lg overflow-hidden border border-gray-300 dark:border-gray-600">
+            <img [src]="imagePreview()" alt="Preview" class="w-full h-full object-cover">
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-6">
+        <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          Description *
+        </label>
+        <textarea
+          id="description"
+          [(ngModel)]="recipe().description"
+          name="description"
+          required
+          rows="3"
+          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+          placeholder="Describe the recipe..."></textarea>
+      </div>
+
+      <!-- Ingredients -->
+      <div class="mb-6">
+        <div class="flex justify-between items-center mb-2">
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Ingredients *
+          </label>
+          <button type="button" (click)="addIngredient()"
+            class="px-3 py-1 bg-green-500 text-white text-sm rounded-md hover:bg-green-600 transition-colors duration-200">
+            Add Ingredient
+          </button>
+        </div>
+        <div class="space-y-2">
+          @for (ingredient of recipe().ingredients; track $index) {
+          <div class="flex items-center space-x-2">
+            <input
+              type="text"
+              [(ngModel)]="recipe().ingredients![$index]"
+              [name]="'ingredient-' + $index"
+              required
+              class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              placeholder="Enter ingredient">
+            <button type="button" (click)="removeIngredient($index)"
+              class="px-2 py-2 text-red-500 hover:text-red-700 transition-colors duration-200"
+              [disabled]="recipe().ingredients!.length <= 1">
+              ✕
+            </button>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Instructions -->
+      <div class="mb-6">
+        <div class="flex justify-between items-center mb-2">
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Instructions *
+          </label>
+          <button type="button" (click)="addInstruction()"
+            class="px-3 py-1 bg-green-500 text-white text-sm rounded-md hover:bg-green-600 transition-colors duration-200">
+            Add Step
+          </button>
+        </div>
+        <div class="space-y-2">
+          @for (instruction of recipe().instructions; track $index) {
+          <div class="flex items-start space-x-2">
+            <span class="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-medium mt-1">
+              {{ $index + 1 }}
+            </span>
+            <textarea
+              [(ngModel)]="recipe().instructions![$index]"
+              [name]="'instruction-' + $index"
+              required
+              rows="2"
+              class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              placeholder="Enter instruction step"></textarea>
+            <button type="button" (click)="removeInstruction($index)"
+              class="flex-shrink-0 px-2 py-2 text-red-500 hover:text-red-700 transition-colors duration-200 mt-1"
+              [disabled]="recipe().instructions!.length <= 1">
+              ✕
+            </button>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="flex justify-end space-x-4">
+        <button type="button" (click)="onCancel()"
+          class="px-6 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200">
+          Cancel
+        </button>
+        <button type="submit"
+          [disabled]="isSubmitting() || !isFormValid()"
+          class="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors duration-200">
+          {{ isSubmitting() ? 'Adding Recipe...' : 'Add Recipe' }}
+        </button>
+      </div>
+    </form>
+  </main>
+</div>

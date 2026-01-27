@@ -100,6 +100,14 @@ app.get('/api/recipes', (req, res) => {
   res.json(recipes);
 });
 
+app.post('/api/recipes', (req, res) => {
+  const newRecipe = req.body;
+  const maxId = Math.max(...recipes.map(r => parseInt(r.id)));
+  newRecipe.id = (maxId + 1).toString();
+  recipes.push(newRecipe);
+  res.status(201).json(newRecipe);
+});
+
 // Start server
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);

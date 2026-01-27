@@ -18,6 +18,10 @@ export class RecipeService {
     );
   }
 
+  addRecipe(recipe: Omit<Recipe, 'id'>): Observable<Recipe> {
+    return this.http.post<Recipe>(`${this.apiUrl}/recipes`, recipe);
+  }
+
   filterRecipes(
     recipes: Recipe[],
     searchQuery: string = '',
