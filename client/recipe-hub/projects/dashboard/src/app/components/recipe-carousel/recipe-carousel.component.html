@@ -30,18 +30,5 @@
         Next →
       </button>
     </div>
-
-    <!-- Dot Indicators -->
-    <div class="flex gap-1 justify-center flex-wrap max-w-md">
-      <button
-        *ngFor="let recipe of recipes(); let i = index"
-        (click)="goToRecipe(i)"
-        [class.bg-blue-500]="i === currentIndex()"
-        [class.bg-gray-300]="i !== currentIndex()"
-        [class.dark:bg-blue-600]="i === currentIndex()"
-        [class.dark:bg-gray-600]="i !== currentIndex()"
-        class="w-2 h-2 rounded-full transition-all duration-200"
-      ></button>
-    </div>
   </div>
 </div>
