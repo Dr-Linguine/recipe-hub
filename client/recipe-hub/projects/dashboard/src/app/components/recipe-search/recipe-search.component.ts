@@ -1,11 +1,12 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CloseIconComponent, SearchIconComponent } from '../icons';
 
 @Component({
   selector: 'app-recipe-search',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, CloseIconComponent, SearchIconComponent],
   templateUrl: './recipe-search.component.html',
   styleUrl: './recipe-search.component.css'
 })
