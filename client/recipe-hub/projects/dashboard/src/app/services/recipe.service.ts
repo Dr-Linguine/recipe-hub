@@ -101,6 +101,39 @@ export class RecipeService {
     );
   }
 
+  filterRecipes(
+    recipes: Recipe[],
+    searchQuery: string = '',
+    cuisine: string = '',
+    difficulty: string = '',
+    minRating: number = 0
+  ): Recipe[] {
+    return recipes.filter(recipe => {
+      const matchesSearch = this.matchesSearchQuery(recipe, searchQuery);
+      const matchesCuisine = !cuisine || recipe.cuisine === cuisine;
+      const matchesDifficulty = !difficulty || recipe.difficulty === difficulty;
+      const matchesRating = recipe.rating >= minRating;
+
+      return matchesSearch && matchesCuisine && matchesDifficulty && matchesRating;
+    });
+  }
+
+  private matchesSearchQuery(recipe: Recipe, query: string): boolean {
+    if (!query.trim()) {
+      return true;
+    }
+
+    const lowerQuery = query.toLowerCase();
+
+    return (
+      recipe.name.toLowerCase().includes(lowerQuery) ||
+      recipe.restaurantName.toLowerCase().includes(lowerQuery) ||
+      recipe.cuisine.toLowerCase().includes(lowerQuery) ||
+      recipe.description.toLowerCase().includes(lowerQuery) ||
+      recipe.ingredients.some(ingredient => ingredient.toLowerCase().includes(lowerQuery))
+    );
+  }
+
   private mapToRecipeModel(data: any[]): Recipe[] {
     return data.map(item => ({
       id: item.id,

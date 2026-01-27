@@ -1,138 +1,138 @@
 <div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
   <!-- Header -->
-  <header class="bg-white dark:bg-gray-800 shadow-sm dark:shadow-gray-900 sticky top-0 z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div id="page-title" class="flex gap-2 text-3xl font-bold">
-        <h1 class="text-green-grey-500 dark:text-green-white-500">Recipe</h1>
-        <h1 class="text-orange-grey-500 dark:text-orange-white-500">Hub</h1>
+  <header class="bg-white dark:bg-gray-800 shadow-sm dark:shadow-gray-900 sticky top-0 z-20">
+    <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex justify-between items-center">
+        <div id="page-title" class="flex gap-2 text-3xl font-bold">
+          <h1 class="text-green-grey-500 dark:text-green-white-500">Recipe</h1>
+          <h1 class="text-orange-grey-500 dark:text-orange-white-500">Hub</h1>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto">
-    <!-- Loading State -->
-    <div *ngIf="loading()" class="flex justify-center items-center min-h-[600px]">
-      <div class="text-center">
-        <div class="inline-block animate-spin">
-          <svg class="w-12 h-12 text-blue-500" fill="none" viewBox="0 0 24 24">
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
-          </svg>
-        </div>
-        <p class="mt-4 text-gray-600 dark:text-gray-300 font-semibold">Loading recipes...</p>
+  <!-- Main Content Container -->
+  <div class="flex h-[calc(100vh-80px)]">
+    <!-- Full Sidebar -->
+    <aside
+      class="fixed left-0 top-16 h-[calc(100vh-80px)] w-80 bg-white dark:bg-gray-800 shadow-lg transform transition-all duration-300 ease-in-out overflow-y-auto z-10"
+      [class.-translate-x-full]="!sidebarOpen()">
+      <div class="p-6">
+        <app-recipe-search *ngIf="!loading()" (searchChange)="onSearchChange($event)"
+          (cuisineFilterChange)="onCuisineFilterChange($event)"
+          (difficultyFilterChange)="onDifficultyFilterChange($event)"
+          (ratingFilterChange)="onRatingFilterChange($event)" (toggleSidebar)="toggleSidebar()"></app-recipe-search>
       </div>
-    </div>
+    </aside>
 
-    <!-- Carousel View -->
-    <div *ngIf="!loading() && viewMode() === 'carousel'" class="py-8 px-4">
-      <!-- View Toggle -->
-      <div class="flex justify-center mb-8">
-        <div class="flex gap-2">
-          <button
-            (click)="toggleViewMode()"
-            [class.bg-blue-500]="viewMode() === 'carousel'"
-            [class.bg-gray-200]="viewMode() !== 'carousel'"
-            [class.dark:bg-blue-600]="viewMode() === 'carousel'"
-            [class.dark:bg-gray-700]="viewMode() !== 'carousel'"
-            [class.text-white]="viewMode() === 'carousel'"
-            [class.text-gray-700]="viewMode() !== 'carousel'"
-            [class.dark:text-gray-300]="viewMode() !== 'carousel'"
-            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
-            title="Carousel View"
-          >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+    <!-- Collapsed Sidebar (when sidebar is closed) -->
+    @if (!loading() && sidebarOpen() === false) {
+    <div
+      class="w-16 bg-white dark:bg-gray-800 shadow-lg flex flex-col items-center py-4 fixed left-0 top-16 h-[calc(100vh-80px)] z-10">
+      <button (click)="toggleSidebar()"
+        class="p-2 rounded-lg text-gray-800 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
+        title="Open Search Sidebar">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+    }
+
+    <!-- Content Area -->
+    <main class="flex-1 overflow-auto" [class.ml-16]="!sidebarOpen()" [class.ml-80]="sidebarOpen()">
+      <!-- Loading State -->
+      @if (loading()) {
+      <div class="flex justify-center items-center h-full">
+        <div class="text-center">
+          <div class="inline-block animate-spin">
+            <svg class="w-12 h-12 text-blue-500" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+              </path>
             </svg>
-          </button>
-          <button
-            (click)="toggleViewMode()"
-            [class.bg-blue-500]="viewMode() === 'list'"
-            [class.bg-gray-200]="viewMode() !== 'list'"
-            [class.dark:bg-blue-600]="viewMode() === 'list'"
-            [class.dark:bg-gray-700]="viewMode() !== 'list'"
-            [class.text-white]="viewMode() === 'list'"
-            [class.text-gray-700]="viewMode() !== 'list'"
-            [class.dark:text-gray-300]="viewMode() !== 'list'"
-            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
-            title="List View"
-          >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M3 13h8v-2H3v2zm0 4h8v-2H3v2zm0-8h8V7H3v2zm10 0h8V7h-8v2zm0 4h8v-2h-8v2zm0 4h8v-2h-8v2z" />
-            </svg>
-          </button>
+          </div>
+          <p class="mt-4 text-gray-600 dark:text-gray-300 font-semibold">Loading recipes...</p>
         </div>
       </div>
-      <app-recipe-carousel [recipes]="recipes"></app-recipe-carousel>
-    </div>
+      }
 
-    <!-- List View -->
-    <div *ngIf="!loading() && viewMode() === 'list'" class="py-8 px-4">
-      <!-- View Toggle -->
-      <div class="flex justify-center mb-8">
-        <div class="flex gap-2">
-          <button
-            (click)="toggleViewMode()"
-            [class.bg-blue-500]="viewMode() === 'carousel'"
-            [class.bg-gray-200]="viewMode() !== 'carousel'"
-            [class.dark:bg-blue-600]="viewMode() === 'carousel'"
-            [class.dark:bg-gray-700]="viewMode() !== 'carousel'"
-            [class.text-white]="viewMode() === 'carousel'"
-            [class.text-gray-700]="viewMode() !== 'carousel'"
-            [class.dark:text-gray-300]="viewMode() !== 'carousel'"
-            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
-            title="Carousel View"
-          >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
-            </svg>
-          </button>
-          <button
-            (click)="toggleViewMode()"
-            [class.bg-blue-500]="viewMode() === 'list'"
-            [class.bg-gray-200]="viewMode() !== 'list'"
-            [class.dark:bg-blue-600]="viewMode() === 'list'"
-            [class.dark:bg-gray-700]="viewMode() !== 'list'"
-            [class.text-white]="viewMode() === 'list'"
-            [class.text-gray-700]="viewMode() !== 'list'"
-            [class.dark:text-gray-300]="viewMode() !== 'list'"
-            class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
-            title="List View"
-          >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M3 13h8v-2H3v2zm0 4h8v-2H3v2zm0-8h8V7H3v2zm10 0h8V7h-8v2zm0 4h8v-2h-8v2zm0 4h8v-2h-8v2z" />
-            </svg>
-          </button>
-        </div>
+      <!-- Carousel View -->
+      @if (!loading() && viewMode() === 'carousel') {
+      <div class="py-8 px-4">
+        <!-- View Toggle and messaging template -->
+        <ng-template [ngTemplateOutlet]="RecipeDisplayUtilities"></ng-template>
+        <app-recipe-carousel [recipes]="filteredRecipes"></app-recipe-carousel>
       </div>
-      <app-recipe-list [recipes]="recipes"></app-recipe-list>
-    </div>
+      }
 
-    <!-- Empty State -->
-    <div *ngIf="!loading() && recipes().length === 0" class="flex justify-center items-center min-h-[600px]">
+      <!-- List View -->
+      @if (!loading() && viewMode() === 'list') {
+      <div class="py-8 px-4">
+        <!-- View Toggle and messaging template -->
+        <ng-template [ngTemplateOutlet]="RecipeDisplayUtilities"></ng-template>
+        <app-recipe-list [recipes]="filteredRecipes"></app-recipe-list>
+      </div>
+      }
+    </main>
+  </div>
+
+  <ng-template #RecipeDisplayUtilities>
+    <!-- Empty Recipe State -->
+    @if (loading() && recipes().length === 0) {
+    <div class="flex justify-center items-center h-full">
       <div class="text-center">
         <p class="text-2xl text-gray-600 dark:text-gray-300">No recipes found</p>
         <p class="text-gray-500 dark:text-gray-400 mt-2">Try loading recipes again</p>
       </div>
     </div>
-  </main>
+    }
+
+    <!-- No Filter Results Message -->
+    @if (filteredRecipes().length === 0) {
+    <div class="flex justify-center items-center min-h-[400px]">
+      <div class="text-center">
+        <p class="text-2xl text-gray-600 dark:text-gray-300">No recipes match your filters</p>
+        <p class="text-gray-500 dark:text-gray-400 mt-2">Try adjusting your search criteria</p>
+      </div>
+    </div>
+    }
+
+    @if (!loading()) {
+    <!-- View Toggle -->
+    <div class="flex justify-center mb-8">
+      <div class="flex gap-2">
+        <button (click)="toggleViewMode()" [class.bg-blue-500]="viewMode() === 'carousel'"
+          [class.bg-gray-200]="viewMode() !== 'carousel'" [class.dark:bg-blue-600]="viewMode() === 'carousel'"
+          [class.dark:bg-gray-700]="viewMode() !== 'carousel'" [class.text-white]="viewMode() === 'carousel'"
+          [class.text-gray-700]="viewMode() !== 'carousel'" [class.dark:text-gray-300]="viewMode() !== 'carousel'"
+          class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
+          title="Carousel View">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+          </svg>
+        </button>
+        <button (click)="toggleViewMode()" [class.bg-blue-500]="viewMode() === 'list'"
+          [class.bg-gray-200]="viewMode() !== 'list'" [class.dark:bg-blue-600]="viewMode() === 'list'"
+          [class.dark:bg-gray-700]="viewMode() !== 'list'" [class.text-white]="viewMode() === 'list'"
+          [class.text-gray-700]="viewMode() !== 'list'" [class.dark:text-gray-300]="viewMode() !== 'list'"
+          class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
+          title="List View">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3 13h8v-2H3v2zm0 4h8v-2H3v2zm0-8h8V7H3v2zm10 0h8V7h-8v2zm0 4h8v-2h-8v2zm0 4h8v-2h-8v2z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    }
+  </ng-template>
 
   <!-- Footer -->
-  <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <p class="text-center text-gray-600 dark:text-gray-300 text-sm">
-        © 2025 Recipe Hub. All rights reserved. Made with ❤️ by Kevin
+        2025 Recipe Hub.
       </p>
     </div>
   </footer>
