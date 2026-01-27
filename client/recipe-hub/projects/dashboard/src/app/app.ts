@@ -6,11 +6,12 @@ import { Recipe } from './models/recipe.model';
 import { RecipeCarouselComponent } from './components/recipe-carousel/recipe-carousel.component';
 import { RecipeListComponent } from './components/recipe-list/recipe-list.component';
 import { RecipeSearchComponent } from './components/recipe-search/recipe-search.component';
+import { ALL_ICONS } from './components/icons/icons.bundle';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, RecipeCarouselComponent, RecipeListComponent, RecipeSearchComponent],
+  imports: [RouterOutlet, CommonModule, RecipeCarouselComponent, RecipeListComponent, RecipeSearchComponent, ...ALL_ICONS],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

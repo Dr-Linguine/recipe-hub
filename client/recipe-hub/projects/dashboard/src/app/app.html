@@ -32,9 +32,7 @@
       <button (click)="toggleSidebar()"
         class="p-2 rounded-lg text-gray-800 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
         title="Open Search Sidebar">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
+        <app-arrow-right-icon [iconClass]="'w-6 h-6'"></app-arrow-right-icon>
       </button>
     </div>
     }
@@ -46,12 +44,7 @@
       <div class="flex justify-center items-center h-full">
         <div class="text-center">
           <div class="inline-block animate-spin">
-            <svg class="w-12 h-12 text-blue-500" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-              </path>
-            </svg>
+            <app-loader-icon [iconClass]="'w-12 h-12 text-blue-500'"></app-loader-icon>
           </div>
           <p class="mt-4 text-gray-600 dark:text-gray-300 font-semibold">Loading recipes...</p>
         </div>
@@ -109,9 +102,7 @@
           [class.text-gray-700]="viewMode() !== 'carousel'" [class.dark:text-gray-300]="viewMode() !== 'carousel'"
           class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
           title="Carousel View">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
-          </svg>
+          <app-carousel-icon [iconClass]="'w-5 h-5'"></app-carousel-icon>
         </button>
         <button (click)="toggleViewMode()" [class.bg-blue-500]="viewMode() === 'list'"
           [class.bg-gray-200]="viewMode() !== 'list'" [class.dark:bg-blue-600]="viewMode() === 'list'"
@@ -119,9 +110,7 @@
           [class.text-gray-700]="viewMode() !== 'list'" [class.dark:text-gray-300]="viewMode() !== 'list'"
           class="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-md dark:hover:shadow-gray-800"
           title="List View">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M3 13h8v-2H3v2zm0 4h8v-2H3v2zm0-8h8V7H3v2zm10 0h8V7h-8v2zm0 4h8v-2h-8v2zm0 4h8v-2h-8v2z" />
-          </svg>
+          <app-list-icon [iconClass]="'w-5 h-5'"></app-list-icon>
         </button>
       </div>
     </div>
