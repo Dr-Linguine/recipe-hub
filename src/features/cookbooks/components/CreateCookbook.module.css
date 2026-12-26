@@ -1,0 +1,4 @@
+.formError { margin: 12px 0 0; color: #9a4435; font-size: 10px; }
+.formButtonGroup { display: flex; align-items: center; gap: 10px; }
+.cancelButton { min-height: 43px; padding: 0 14px; border: 1px solid #d7d9cf; border-radius: 3px; background: transparent; color: #667064; font-size: 11px; cursor: pointer; }
+.cancelButton:hover { background: #e9ebe3; }

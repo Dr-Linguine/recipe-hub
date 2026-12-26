@@ -1,0 +1,68 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #24372d;
+  background: #f8f7f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  --green: #315d42;
+  --deep-green: #24372d;
+  --cream: #f8f7f2;
+  --orange: #e48a54;
+  --muted: #747b72;
+  --line: #e8e6dd;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, a, input, select, textarea { font: inherit; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 25px; color: #6a7d6b; font-size: 9px; font-weight: 700; letter-spacing: .17em; }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+.section-eyebrow { margin: 0 0 12px; font-size: 8px; }
+.add-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 0 16px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: white; font-size: 11px; font-weight: 600; cursor: pointer; transition: background 150ms ease, transform 150ms ease; }
+.add-button:hover { background: #244c34; transform: translateY(-1px); }
+.add-button span { font-size: 17px; font-weight: 400; }
+
+.recipe-form { margin: 28px 0 32px; padding: clamp(20px, 4vw, 36px); border: 1px solid #e5e4d9; background: #f2f2e9; }
+.form-heading { display: flex; justify-content: space-between; align-items: start; margin-bottom: 22px; }
+.form-heading .eyebrow { margin-bottom: 8px; }
+.form-heading h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 28px; font-weight: 500; letter-spacing: -.04em; }
+.close-button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #d6d8cc; border-radius: 50%; background: transparent; color: var(--deep-green); font-size: 21px; cursor: pointer; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 20px; }
+.field { display: flex; flex-direction: column; gap: 8px; color: #566355; font-size: 10px; font-weight: 700; }
+.field > span { display: inline; color: #969b90; font-size: 9px; font-weight: 400; }
+.field-wide { grid-column: 1 / -1; }
+.field input, .field select, .field textarea { width: 100%; min-height: 42px; padding: 11px 12px; border: 1px solid #ddded4; border-radius: 2px; background: #fffefa; color: var(--deep-green); font-size: 12px; font-weight: 400; resize: vertical; }
+.field textarea { min-height: 84px; line-height: 1.5; }
+.field input::placeholder, .field textarea::placeholder { color: #a6a99f; }
+.form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.form-actions p { margin: 0; color: #838a7e; font-size: 10px; }
+.success-notice { margin: 0 0 20px; padding: 12px 15px; border: 1px solid #d9e3d4; background: #eef3e9; color: var(--green); font-size: 11px; }
+.cookbook-notice { margin-top: 20px; }
+
+.welcome-strip { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 46px; border-top: 1px solid var(--line); }
+.welcome-strip p { display: flex; align-items: center; gap: 10px; margin: 0; color: #687468; font-family: Georgia, 'Times New Roman', serif; font-size: 14px; font-style: italic; }
+.strip-star { color: #d58b5a; font-size: 16px; font-style: normal; }
+.strip-detail { color: #a0a197; font-size: 7px; font-weight: 700; letter-spacing: .16em; }
+
+@media (max-width: 680px) {
+  .eyebrow { margin-bottom: 19px; }
+  .recipe-form { padding: 20px 16px; }
+  .form-grid { grid-template-columns: 1fr; gap: 14px; }
+  .field-wide { grid-column: auto; }
+}
+@media (max-width: 420px) {
+  .form-actions { align-items: start; flex-direction: column; }
+  .welcome-strip p { font-size: 12px; }
+  .strip-detail { max-width: 115px; text-align: right; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

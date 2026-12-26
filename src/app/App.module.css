@@ -1,0 +1,74 @@
+.appShell { width: min(1440px, 100%); margin: 0 auto; padding: 0 7.2%; }
+.topbar { height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 28px; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; border: 0; background: none; color: inherit; font-size: 18px; font-weight: 700; letter-spacing: -.8px; cursor: pointer; }
+.brandMark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: white; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-style: italic; }
+.brandLight { color: #829183; font-weight: 400; }
+.mainNav { display: flex; align-items: center; gap: 32px; margin-left: auto; color: #81867d; font-size: 12px; }
+.mainNav button { display: flex; align-items: center; gap: 7px; min-height: 42px; padding: 0; border: 0; background: none; color: inherit; font-size: inherit; cursor: pointer; }
+.mainNav button:hover, .mainNav .navCurrent { color: var(--green); }
+
+.welcome { display: grid; grid-template-columns: 1fr .94fr; align-items: center; gap: 6%; min-height: 595px; padding: 44px 0 48px; }
+.welcomeCopy { padding: 16px 0 8px; }
+.welcome h1 { margin: 0; color: var(--deep-green); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(48px, 5.7vw, 78px); font-weight: 500; letter-spacing: -.065em; line-height: 1.02; }
+.welcome h1 em { color: var(--green); font-weight: 500; }
+.welcomeDescription { max-width: 395px; margin: 23px 0 25px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.primaryLink { display: inline-flex; min-height: 47px; align-items: center; gap: 22px; padding: 0 18px; border: 0; border-radius: 3px; background: var(--green); color: white; font-size: 11px; font-weight: 600; cursor: pointer; transition: background 160ms ease, transform 160ms ease; }
+.primaryLink:hover { background: #244c34; transform: translateY(-2px); }
+.primaryLink span { font-size: 16px; font-weight: 400; }
+.welcomeFootnote { display: flex; align-items: center; gap: 12px; margin-top: 42px; color: #92958c; font-size: 9px; letter-spacing: .04em; }
+.footnoteLine { width: 30px; height: 1px; background: #d4d4c8; }
+
+.welcomeArt { position: relative; min-height: 435px; isolation: isolate; display: grid; place-items: center; overflow: hidden; background: #e8eee3; }
+.sunDisc { position: absolute; top: 39px; right: 48px; z-index: -1; width: 226px; height: 226px; border-radius: 50%; background: #f2cf9e; }
+.artCaption { position: absolute; top: 24px; left: 24px; color: #708071; font-size: 7px; font-weight: 700; letter-spacing: .16em; }
+.artCaption span { margin-right: 8px; color: #c27a4b; }
+.bowlShadow { position: absolute; top: 280px; left: 50%; width: 250px; height: 40px; border-radius: 50%; background: #c8d1c3; transform: translateX(-50%); filter: blur(8px); }
+.bowl { position: relative; width: 254px; height: 180px; margin-top: 100px; border-radius: 10px 10px 48% 48%; background: #faf8ef; box-shadow: 0 22px 35px #526b4e1c; transform: rotate(-4deg); }
+.bowlRim { position: absolute; top: -11px; left: -5px; z-index: 3; width: calc(100% + 10px); height: 30px; border: 2px solid #e3e4d9; border-radius: 50%; background: #fffdf5; }
+.bowlFill { position: absolute; top: -5px; left: 9px; width: calc(100% - 18px); height: 39px; overflow: hidden; border-radius: 50%; background: #99ae78; }
+.leaf { position: absolute; display: block; width: 61px; height: 20px; border-radius: 100% 0 100% 0; background: #547b4c; }
+.leafOne { top: 13px; left: 29px; transform: rotate(17deg); }
+.leafTwo { top: 3px; left: 100px; transform: rotate(-19deg) scale(.8); background: #668b54; }
+.leafThree { top: 14px; right: 25px; transform: rotate(21deg) scale(.9); background: #426c46; }
+.tomato { position: absolute; display: block; width: 25px; height: 20px; border-radius: 50%; background: #df7952; }
+.tomatoOne { top: 12px; left: 88px; }
+.tomatoTwo { top: 15px; right: 82px; width: 18px; height: 16px; background: #e99c65; }
+.herb { position: absolute; color: #e6c77b; font-size: 20px; }
+.herbOne { top: 3px; left: 51px; }
+.herbTwo { top: 7px; right: 48px; font-size: 15px; }
+.ingredient { position: absolute; color: #6e8a5e; }
+.ingredientOne { top: 105px; left: 17%; font-size: 27px; transform: rotate(18deg); }
+.ingredientTwo { top: 165px; right: 14%; color: #dc8f61; font-size: 19px; }
+.ingredientThree { right: 20%; bottom: 68px; color: #c88261; font-size: 10px; }
+.artStamp { position: absolute; right: 26px; bottom: 22px; display: grid; place-items: center; width: 68px; height: 68px; border: 1px solid #a9b39f; border-radius: 50%; color: #61745e; text-align: center; font-size: 7px; font-weight: 700; line-height: 1.35; letter-spacing: .11em; transform: rotate(9deg); }
+.artStamp i { color: #c17a50; font-style: normal; }
+.artNote { position: absolute; bottom: 30px; left: 28px; color: #768671; font-family: Georgia, 'Times New Roman', serif; font-size: 12px; font-style: italic; line-height: 1.35; transform: rotate(-6deg); }
+.homeFooter { grid-column: 1 / -1; margin-top: 0; }
+
+@media (min-width: 1200px) {
+  .welcome { min-height: 635px; }
+  .welcomeArt { min-height: 475px; }
+}
+@media (max-width: 900px) {
+  .appShell { padding: 0 5%; }
+  .welcome { grid-template-columns: 1fr .88fr; gap: 4%; }
+}
+@media (max-width: 680px) {
+  .appShell { padding: 0 6%; }
+  .topbar { height: 72px; gap: 12px; }
+  .mainNav { gap: 14px; font-size: 10px; }
+  .mainNav button:nth-child(2) { display: none; }
+  .welcome { grid-template-columns: 1fr; gap: 30px; padding: 46px 0 35px; }
+  .welcomeCopy { padding: 0; }
+  .welcome h1 { font-size: clamp(49px, 12vw, 72px); }
+  .welcomeDescription { max-width: 460px; }
+  .welcomeFootnote { margin-top: 29px; }
+  .welcomeArt { min-height: 345px; }
+  .sunDisc { width: 190px; height: 190px; }
+  .bowl { transform: scale(.82) rotate(-4deg); }
+  .bowlShadow { top: 243px; }
+}
+@media (max-width: 420px) {
+  .mainNav { display: none; }
+  .topbar { justify-content: space-between; }
+}

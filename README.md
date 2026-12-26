@@ -1,51 +1,21 @@
-# RecipeHub
-Web Applications for recipe hosting
+# Recipe Hub
 
-## Project Structure
+A responsive personal cookbook built with React, TypeScript, and Vite. Create and select cookbooks, browse sample recipes, filter or search each collection, open a full recipe view, add recipes, and delete recipes or cookbooks with confirmation.
 
-- `client/` - Angular frontend application
-- `server/` - Express.js backend API
+Global design tokens and shared form/button styles live in `src/style.css`; component styles are scoped with CSS Modules alongside their React components.
 
-## Getting Started
+## Requirements
 
-### Backend (Server)
+- Node.js 20.19+ or 22.12+
+- npm
 
-1. Navigate to the server directory:
-   ```bash
-   cd server
-   ```
+## Run locally
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+```sh
+npm install
+npm run dev
+```
 
-3. Start the server:
-   ```bash
-   npm start
-   ```
+Open the local URL printed by Vite in your browser. To create a production build, run `npm run build`; to preview that build locally, run `npm run preview`.
 
-The server will run on `http://localhost:3000`.
-
-### Frontend (Client)
-
-1. Navigate to the client directory:
-   ```bash
-   cd client/recipe-hub
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run start:dashboard
-   ```
-
-The Angular app will run on `http://localhost:4200`.
-
-## API Endpoints
-
-- `GET /api/recipes` - Returns a list of all recipes
+The starter cookbook and up to two additional cookbooks (three total) are saved in the current browser tab's session storage, including recipes you add. Session storage survives reloads in that tab and is cleared when its browsing session ends. This is a temporary client-side implementation; a data service will be needed for durable storage, accounts, or cross-device sync.

@@ -1,0 +1,12 @@
+.backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: #1c2c2480; backdrop-filter: blur(3px); }
+.dialog { width: min(100%, 420px); padding: 32px; border: 1px solid #e5e4d9; background: var(--cream); box-shadow: 0 24px 80px #17251e35; }
+.dialog h2 { margin: 0 0 20px; color: var(--deep-green); font-family: Georgia, 'Times New Roman', serif; font-size: 27px; font-weight: 500; letter-spacing: -.035em; }
+.field { display: flex; flex-direction: column; gap: 8px; color: #566355; font-size: 10px; font-weight: 700; }
+.field input { width: 100%; min-height: 44px; padding: 11px 12px; border: 1px solid #ddded4; border-radius: 2px; background: #fffefa; color: var(--deep-green); font-size: 13px; font-weight: 400; }
+.error { margin: 10px 0 0; color: #9a4435; font-size: 10px; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.cancel, .save { min-height: 41px; padding: 0 16px; border-radius: 3px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.cancel { border: 1px solid #d7d9cf; background: transparent; color: #667064; }
+.cancel:hover { background: #e9ebe3; }
+.save { border: 1px solid var(--green); background: var(--green); color: white; }
+.save:hover { background: #244c34; }
