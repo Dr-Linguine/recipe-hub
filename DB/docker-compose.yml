@@ -4,10 +4,10 @@ services:
     container_name: recipe-hub-mariadb
     restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD in DB/.env}
-      MARIADB_DATABASE: ${MARIADB_DATABASE:-recipe_hub}
-      MARIADB_USER: ${MARIADB_USER:-recipe_hub_app}
-      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?Set MARIADB_PASSWORD in DB/.env}
+      MARIADB_ROOT_PASSWORD: "${MARIADB_ROOT_PASSWORD:?MARIADB_ROOT_PASSWORD is required in DB/.env}"
+      MARIADB_DATABASE: "${MARIADB_DATABASE:-recipe_hub}"
+      MARIADB_USER: "${MARIADB_USER:-recipe_hub_app}"
+      MARIADB_PASSWORD: "${MARIADB_PASSWORD:?MARIADB_PASSWORD is required in DB/.env}"
     ports:
       - "127.0.0.1:${MARIADB_PORT:-3306}:3306"
     volumes:
