@@ -106,6 +106,7 @@ export default function RecipeBook({ cookbook, onRecipesChange, formOpen, onForm
           <p className="eyebrow section-eyebrow"><span className="eyebrow-dot" /> YOUR RECIPE BOX</p>
           <h2 className={styles.cookbookTitle} id="cookbook-title">{cookbook.name}<span>.</span></h2>
           <p className={styles.sectionSubtitle}>{cookbook.description || 'A growing collection, made by you and for you.'}</p>
+          <p className={styles.recipeCount}>{recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'} in this cookbook</p>
         </div>
         <button
           className={`add-button ${styles.sectionAdd}`}

@@ -37,7 +37,6 @@ export default function CookbookSelector({ cookbooks, selectedCookbookId, maxCoo
               <span className={styles.cookbookOptionCopy}>
                 <strong>{cookbook.name}</strong>
                 <span>{cookbook.description || 'A little collection of good things.'}</span>
-                <small>{cookbook.recipes.length} {cookbook.recipes.length === 1 ? 'recipe' : 'recipes'}</small>
               </span>
               <span className={styles.cookbookOptionCheck} aria-hidden="true">{selectedCookbookId === cookbook.id ? '✓' : '↗'}</span>
             </button>

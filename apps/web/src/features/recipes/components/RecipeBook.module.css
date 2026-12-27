@@ -4,6 +4,7 @@
 .cookbookTitle span { color: var(--orange); }
 .sectionHeading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
 .sectionSubtitle { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+.recipeCount { margin: 8px 0 0; color: #81907d; font-size: 9px; font-weight: 600; letter-spacing: .04em; }
 .sectionAdd { min-height: 40px; }
 /* Recipe save errors, category filters, and search input. */
 .errorNotice { margin: 0 0 20px; padding: 12px 15px; border: 1px solid #e8c9bd; background: #fbefeb; color: #8d3926; font-size: 11px; }
