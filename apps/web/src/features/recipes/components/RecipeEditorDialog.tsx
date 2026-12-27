@@ -40,7 +40,7 @@ export default function RecipeEditorDialog({ recipe, onSubmit, onClose, saving =
         </div>
 
         <div className={styles.actions}>
-          <p>{recipe ? 'Changes will update this recipe.' : 'Saved to this cookbook for this browser session.'}</p>
+          <p>{recipe ? 'Changes will update this recipe.' : 'Saved to your cookbook collection.'}</p>
           <button className="add-button" type="submit" disabled={saving}>{saving ? 'Saving…' : recipe ? 'Save changes' : 'Save recipe'} <span aria-hidden="true">↗</span></button>
         </div>
       </form>

@@ -119,6 +119,47 @@ app.post('/api/createRecipe', (request, response) => {
   response.status(201).json({ recipe })
 })
 
+app.post('/api/cookbook/addRecipe', (request, response) => {
+  const body = asRecord(request.body)
+  if (!body) {
+    response.status(400).json({ error: 'Request body must be a JSON object.' })
+    return
+  }
+
+  const cookbookId = nonEmptyString(body.cookbookId)
+  const recipeId = body.recipeId
+  if (!cookbookId) {
+    response.status(400).json({ error: 'cookbookId is required.' })
+    return
+  }
+  if (typeof recipeId !== 'number' || !Number.isInteger(recipeId)) {
+    response.status(400).json({ error: 'A numeric recipeId is required.' })
+    return
+  }
+
+  const cookbookRecipes = recipesByCookbook.get(cookbookId)
+  if (!cookbookRecipes) {
+    response.status(404).json({ error: `Cookbook "${cookbookId}" was not found.` })
+    return
+  }
+
+  const storeRecipe = recipeStoreRecipes.find((recipe) => recipe.id === recipeId)
+  if (!storeRecipe) {
+    response.status(404).json({ error: `Recipe-store recipe ${recipeId} was not found.` })
+    return
+  }
+
+  const existingRecipe = cookbookRecipes.find((recipe) => recipe.id === recipeId)
+  if (existingRecipe) {
+    response.json({ recipe: existingRecipe, alreadyAdded: true })
+    return
+  }
+
+  const cookbookRecipe = { ...storeRecipe }
+  cookbookRecipes.unshift(cookbookRecipe)
+  response.status(201).json({ recipe: cookbookRecipe, alreadyAdded: false })
+})
+
 app.post('/api/editRecipe', (request, response) => {
   const body = asRecord(request.body)
   if (!body) {

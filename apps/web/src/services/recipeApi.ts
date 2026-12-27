@@ -68,6 +68,14 @@ export async function createRecipe(cookbookId: string, recipe: RecipeInput): Pro
   return result.recipe
 }
 
+export async function addRecipe(cookbookId: string, recipeId: number): Promise<Recipe> {
+  const result = await request<{ recipe: Recipe; alreadyAdded: boolean }>('/cookbook/addRecipe', {
+    method: 'POST',
+    body: JSON.stringify({ cookbookId, recipeId }),
+  })
+  return result.recipe
+}
+
 export async function editRecipe(cookbookId: string, recipeId: number, recipe: RecipeInput): Promise<Recipe> {
   const result = await request<{ recipe: Recipe }>('/editRecipe', {
     method: 'POST',

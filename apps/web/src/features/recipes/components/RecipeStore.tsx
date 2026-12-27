@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { createRecipe, getCookbookRecipes, getCookbooks, getRecipeStoreRecipes } from '../../../services/recipeApi'
+import { addRecipe, getCookbookRecipes, getCookbooks, getRecipeStoreRecipes } from '../../../services/recipeApi'
 import type { Cookbook, Recipe } from '../../../types'
 import ViewRecipe from './ViewRecipe'
 import styles from './RecipeStore.module.css'
@@ -61,7 +61,7 @@ export default function RecipeStore() {
     setAdding(true)
     setSaveError('')
     try {
-      const savedRecipe = await createRecipe(cookbookId, pendingRecipe)
+      const savedRecipe = await addRecipe(cookbookId, pendingRecipe.id)
       setCookbooks((currentCookbooks) => currentCookbooks.map((cookbook) => {
         if (cookbook.id !== cookbookId) return cookbook
         if (cookbook.recipes.some((recipe) => recipe.id === savedRecipe.id || recipe.title === savedRecipe.title)) return cookbook
