@@ -10,7 +10,7 @@ const categories = ['All recipes', 'Breakfast', 'Lunch', 'Dinner', 'Dessert']
 
 type RecipeBookProps = {
   cookbook: Cookbook
-  onRecipesChange: (recipes: Recipe[]) => void
+  onRecipesChange: (cookbookId: string, recipes: Recipe[]) => Promise<Recipe[]>
   formOpen: boolean
   onFormOpenChange: (open: boolean) => void
 }
@@ -20,6 +20,8 @@ export default function RecipeBook({ cookbook, onRecipesChange, formOpen, onForm
   const [activeCategory, setActiveCategory] = useState('All recipes')
   const [search, setSearch] = useState('')
   const [notice, setNotice] = useState('')
+  const [saveError, setSaveError] = useState('')
+  const [saving, setSaving] = useState(false)
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null)
   const [editingRecipe, setEditingRecipe] = useState<Recipe | null>(null)
   const [pendingDeleteRecipe, setPendingDeleteRecipe] = useState<Recipe | null>(null)
@@ -31,9 +33,10 @@ export default function RecipeBook({ cookbook, onRecipesChange, formOpen, onForm
     return matchesCategory && matchesSearch
   }), [recipes, activeCategory, search])
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const formData = new FormData(form)
     const ingredients = String(formData.get('ingredients')).split('\n').map((item) => item.trim()).filter(Boolean)
     const method = String(formData.get('method')).split('\n').map((item) => item.trim()).filter(Boolean)
     const category = String(formData.get('category'))
@@ -52,27 +55,37 @@ export default function RecipeBook({ cookbook, onRecipesChange, formOpen, onForm
       symbol: symbols[category] ?? '🍽️',
     }
 
-    if (editingRecipe) {
-      onRecipesChange(recipes.map((recipe) => recipe.id === editingRecipe.id ? newRecipe : recipe))
-      setNotice(`“${newRecipe.title}” was updated.`)
-    } else {
-      onRecipesChange([newRecipe, ...recipes])
-      setNotice(`“${newRecipe.title}” is in your cookbook.`)
+    setSaving(true)
+    setSaveError('')
+    try {
+      const nextRecipes = editingRecipe
+        ? recipes.map((recipe) => recipe.id === editingRecipe.id ? newRecipe : recipe)
+        : [newRecipe, ...recipes]
+      await onRecipesChange(cookbook.id, nextRecipes)
+      setNotice(editingRecipe ? `“${newRecipe.title}” was updated.` : `“${newRecipe.title}” is in your cookbook.`)
+      setEditingRecipe(null)
+      setActiveCategory('All recipes')
+      setSearch('')
+      onFormOpenChange(false)
+      form.reset()
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : 'The recipe could not be saved.')
+    } finally {
+      setSaving(false)
     }
-
-    setEditingRecipe(null)
-    setActiveCategory('All recipes')
-    setSearch('')
-    onFormOpenChange(false)
-    event.currentTarget.reset()
   }
 
-  function confirmRecipeDelete() {
+  async function confirmRecipeDelete() {
     if (!pendingDeleteRecipe) return
-    onRecipesChange(recipes.filter((recipe) => recipe.id !== pendingDeleteRecipe.id))
-    setNotice(`“${pendingDeleteRecipe.title}” was deleted.`)
-    setSelectedRecipe(null)
-    setPendingDeleteRecipe(null)
+    try {
+      await onRecipesChange(cookbook.id, recipes.filter((recipe) => recipe.id !== pendingDeleteRecipe.id))
+      setNotice(`“${pendingDeleteRecipe.title}” was deleted.`)
+      setSelectedRecipe(null)
+      setPendingDeleteRecipe(null)
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : 'The recipe could not be deleted.')
+      setPendingDeleteRecipe(null)
+    }
   }
 
   function openEditRecipe(recipe: Recipe) {
@@ -115,10 +128,12 @@ export default function RecipeBook({ cookbook, onRecipesChange, formOpen, onForm
           recipe={editingRecipe}
           onSubmit={handleSubmit}
           onClose={closeRecipeForm}
+          saving={saving}
         />
       )}
 
       {notice && <p className="success-notice" role="status">✳ {notice}</p>}
+      {saveError && <p className={styles.errorNotice} role="alert">{saveError}</p>}
 
       <div className={styles.libraryControls}>
         <div className={styles.categoryTabs} role="group" aria-label="Filter recipes by category">

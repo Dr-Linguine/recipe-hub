@@ -6,9 +6,10 @@ type RecipeEditorDialogProps = {
   recipe: Recipe | null
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   onClose: () => void
+  saving?: boolean
 }
 
-export default function RecipeEditorDialog({ recipe, onSubmit, onClose }: RecipeEditorDialogProps) {
+export default function RecipeEditorDialog({ recipe, onSubmit, onClose, saving = false }: RecipeEditorDialogProps) {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') onClose()
@@ -40,7 +41,7 @@ export default function RecipeEditorDialog({ recipe, onSubmit, onClose }: Recipe
 
         <div className={styles.actions}>
           <p>{recipe ? 'Changes will update this recipe.' : 'Saved to this cookbook for this browser session.'}</p>
-          <button className="add-button" type="submit">{recipe ? 'Save changes' : 'Save recipe'} <span aria-hidden="true">↗</span></button>
+          <button className="add-button" type="submit" disabled={saving}>{saving ? 'Saving…' : recipe ? 'Save changes' : 'Save recipe'} <span aria-hidden="true">↗</span></button>
         </div>
       </form>
     </div>

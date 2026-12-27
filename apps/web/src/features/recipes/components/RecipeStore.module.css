@@ -1,3 +1,15 @@
+/* Recipe Store loading, error, and save-feedback states. */
+.errorNotice { margin: 0 0 18px; padding: 12px 15px; border: 1px solid #e8c9bd; background: #fbefeb; color: #8d3926; font-size: 11px; }
+.loadState { display:flex; min-height:min(62vh,590px); flex-direction:column; align-items:center; justify-content:center; padding:48px 20px; text-align:center; }
+.loadState h1 { margin:20px 0 8px; color:var(--deep-green); font-family:Georgia,'Times New Roman',serif; font-size:clamp(27px,4vw,38px); font-weight:500; letter-spacing:-.04em; }
+.loadState p,.loadError p { max-width:420px; margin:0 0 22px; color:var(--muted); font-size:12px; line-height:1.7; }
+.loadingSpinner { width:42px; height:42px; border:3px solid #dfe7d9; border-top-color:var(--green); border-radius:50%; animation:store-loading-spin 750ms linear infinite; }
+.loadError { display:flex; min-height:min(62vh,590px); flex-direction:column; align-items:center; justify-content:center; padding:48px 20px; text-align:center; }
+.loadError button { min-height:40px; padding:0 16px; border:0; border-radius:3px; background:var(--green); color:white; font-size:11px; font-weight:600; cursor:pointer; }
+/* Loading indicator motion and reduced-motion fallback. */
+@keyframes store-loading-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce){.loadingSpinner{animation:none}}
+/* Store page header and recipe-count badge. */
 .storeSection { padding: 57px 0 0; border-top: 1px solid var(--line); }
 .storeHeading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:28px; }
 .storeHeading h1 { margin:0; color:var(--deep-green); font-family:Georgia,'Times New Roman',serif; font-size:clamp(36px,4vw,52px); font-weight:500; letter-spacing:-.05em; }
@@ -6,6 +18,7 @@
 .storeCount { display:flex; align-items:center; gap:9px; min-width:122px; color:#788276; }
 .storeCount strong { color:var(--green); font-family:Georgia,'Times New Roman',serif; font-size:38px; font-weight:500; }
 .storeCount span { font-size:8px; line-height:1.4; letter-spacing:.12em; text-transform:uppercase; }
+/* Recipe filtering and search controls. */
 .libraryControls { display:flex; align-items:center; justify-content:space-between; gap:22px; margin-bottom:23px; }
 .categoryTabs { display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
 .categoryTab { min-height:32px; padding:0 12px; border:0; border-radius:2px; background:transparent; color:#858a80; font-size:10px; cursor:pointer; }
@@ -14,6 +27,7 @@
 .searchBox { display:flex; align-items:center; gap:8px; width:min(235px,100%); height:37px; padding:0 10px; border:1px solid #e4e3d9; background:#fffefa; color:#889084; }
 .searchBox span { font-size:20px; }
 .searchBox input { width:100%; border:0; outline:none; background:transparent; color:var(--deep-green); font-size:10px; }
+/* Community recipe cards, artwork, metadata, and actions. */
 .recipeGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:19px; }
 .recipeCard { min-width:0; overflow:hidden; border:1px solid #e8e6dd; background:#fffefa; transition:transform .18s,box-shadow .18s; }
 .recipeCard:hover { transform:translateY(-3px); box-shadow:0 12px 28px #24372d0b; }
@@ -31,6 +45,7 @@
 .cardActions { display:flex; align-items:center; justify-content:space-between; min-height:39px; border-top:1px solid #eeede5; }
 .viewRecipe { border:0; background:none; color:var(--green); font-size:10px; font-weight:600; cursor:pointer; }.viewRecipe span { margin-left:8px; }
 .addRecipe { min-height:30px; padding:0 10px; border:1px solid #bfc8b9; border-radius:2px; background:transparent; color:var(--green); font-size:9px; font-weight:700; cursor:pointer; }.addRecipe:hover { border-color:var(--green); background:var(--green); color:white; }
+/* Empty results, cookbook picker modal, and cookbook option buttons. */
 .emptyState { display:flex; flex-direction:column; align-items:center; padding:50px 18px; border:1px dashed #d9ddd1; text-align:center; }.emptyState span { color:var(--orange); }.emptyState h2 { margin:12px 0 5px; font-family:Georgia,'Times New Roman',serif; }.emptyState p { color:var(--muted); font-size:11px; }
 .backdrop { position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:20px; background:#1e34258c; backdrop-filter:blur(5px); }
 .picker { width:min(480px,100%); max-height:calc(100vh - 40px); overflow:auto; padding:26px; border:1px solid #dedfd4; background:#fffefa; box-shadow:0 24px 60px #18301e30; }

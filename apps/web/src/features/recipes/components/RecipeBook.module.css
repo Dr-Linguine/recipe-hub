@@ -1,9 +1,12 @@
+/* Cookbook recipe section title and add action. */
 .cookbookSection { padding: 57px 0 0; border-top: 1px solid var(--line); scroll-margin-top: 18px; }
 .cookbookTitle { margin: 0; color: var(--deep-green); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(28px, 3.2vw, 40px); font-weight: 500; letter-spacing: -.045em; line-height: 1.15; }
 .cookbookTitle span { color: var(--orange); }
 .sectionHeading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
 .sectionSubtitle { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
 .sectionAdd { min-height: 40px; }
+/* Recipe save errors, category filters, and search input. */
+.errorNotice { margin: 0 0 20px; padding: 12px 15px; border: 1px solid #e8c9bd; background: #fbefeb; color: #8d3926; font-size: 11px; }
 .libraryControls { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-bottom: 23px; }
 .categoryTabs { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 .categoryTab { min-height: 32px; padding: 0 12px; border: 0; border-radius: 2px; background: transparent; color: #858a80; font-size: 10px; cursor: pointer; }
@@ -13,6 +16,7 @@
 .searchBox > span { font-size: 20px; line-height: 1; }
 .searchBox input { width: 100%; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--deep-green); font-size: 10px; }
 .searchBox input::placeholder { color: #a0a399; }
+/* Recipe cards, artwork, metadata, and card actions. */
 .recipeGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; align-items: start; }
 .recipeCard { min-width: 0; overflow: hidden; border: 1px solid #e8e6dd; background: #fffefa; transition: transform 180ms ease, box-shadow 180ms ease; }
 .recipeCard:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #24372d0b; }
@@ -36,6 +40,7 @@
 .cardActions { display: flex; align-items: center; justify-content: space-between; min-height: 39px; border-top: 1px solid #eeede5; }
 .viewRecipe { display: flex; flex: 1; align-items: center; justify-content: space-between; min-height: 39px; padding: 0; border: 0; background: transparent; color: var(--green); font-size: 10px; font-weight: 600; text-align: left; cursor: pointer; }
 .viewRecipe span { font-size: 14px; font-weight: 400; }
+/* Empty cookbook state and responsive recipe grid. */
 .emptyState { display: flex; flex-direction: column; align-items: center; padding: 50px 18px; border: 1px dashed #d9ddd1; text-align: center; }
 .emptyState > span { color: var(--orange); font-size: 25px; }
 .emptyState h2 { margin: 12px 0 5px; font-family: Georgia, 'Times New Roman', serif; font-size: 21px; font-weight: 500; }

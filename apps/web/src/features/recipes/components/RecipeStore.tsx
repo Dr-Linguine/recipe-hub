@@ -1,22 +1,53 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { createRecipe, getCookbookRecipes, getCookbooks, getRecipeStoreRecipes } from '../../../services/recipeApi'
 import type { Cookbook, Recipe } from '../../../types'
 import ViewRecipe from './ViewRecipe'
 import styles from './RecipeStore.module.css'
 
 const categories = ['All recipes', 'Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Side']
 
-type RecipeStoreProps = {
-  recipes: Recipe[]
-  cookbooks: Cookbook[]
-  onAddRecipe: (cookbookId: string, recipe: Recipe) => void
-}
-
-export default function RecipeStore({ recipes, cookbooks, onAddRecipe }: RecipeStoreProps) {
+export default function RecipeStore() {
+  const [recipes, setRecipes] = useState<Recipe[]>([])
+  const [cookbooks, setCookbooks] = useState<Cookbook[]>([])
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const [loadAttempt, setLoadAttempt] = useState(0)
   const [activeCategory, setActiveCategory] = useState('All recipes')
   const [search, setSearch] = useState('')
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null)
   const [pendingRecipe, setPendingRecipe] = useState<Recipe | null>(null)
   const [notice, setNotice] = useState('')
+  const [saveError, setSaveError] = useState('')
+  const [adding, setAdding] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadStore() {
+      setLoading(true)
+      setLoadError('')
+      try {
+        const [summaries, storeRecipes] = await Promise.all([getCookbooks(), getRecipeStoreRecipes()])
+        const cookbookRecipes = await Promise.all(summaries.map((cookbook) => getCookbookRecipes(cookbook.id)))
+        if (cancelled) return
+
+        const remoteCookbooks: Cookbook[] = summaries.map((cookbook, index) => ({
+          ...cookbook,
+          recipes: cookbookRecipes[index],
+        }))
+        setCookbooks(remoteCookbooks)
+        setRecipes(storeRecipes)
+      } catch (error) {
+        if (cancelled) return
+        setLoadError(error instanceof Error ? error.message : 'The recipe store could not be loaded.')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+
+    void loadStore()
+    return () => { cancelled = true }
+  }, [loadAttempt])
 
   const visibleRecipes = useMemo(() => recipes.filter((recipe) => {
     const matchesCategory = activeCategory === 'All recipes' || recipe.category === activeCategory
@@ -25,16 +56,42 @@ export default function RecipeStore({ recipes, cookbooks, onAddRecipe }: RecipeS
     return matchesCategory && matchesSearch
   }), [recipes, activeCategory, search])
 
-  function addToCookbook(cookbookId: string) {
+  async function addToCookbook(cookbookId: string) {
     if (!pendingRecipe) return
-    onAddRecipe(cookbookId, pendingRecipe)
-    const cookbook = cookbooks.find((item) => item.id === cookbookId)
-    setNotice(`“${pendingRecipe.title}” was added to “${cookbook?.name ?? 'your cookbook'}”.`)
-    setPendingRecipe(null)
+    setAdding(true)
+    setSaveError('')
+    try {
+      const savedRecipe = await createRecipe(cookbookId, pendingRecipe)
+      setCookbooks((currentCookbooks) => currentCookbooks.map((cookbook) => {
+        if (cookbook.id !== cookbookId) return cookbook
+        if (cookbook.recipes.some((recipe) => recipe.id === savedRecipe.id || recipe.title === savedRecipe.title)) return cookbook
+        return { ...cookbook, recipes: [savedRecipe, ...cookbook.recipes] }
+      }))
+      const cookbook = cookbooks.find((item) => item.id === cookbookId)
+      setNotice(`“${pendingRecipe.title}” was added to “${cookbook?.name ?? 'your cookbook'}”.`)
+      setPendingRecipe(null)
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : 'The recipe could not be added.')
+    } finally {
+      setAdding(false)
+    }
   }
 
   return (
     <section className={styles.storeSection} aria-labelledby="recipe-store-title">
+      {loading ? (
+        <div className={styles.loadState} role="status" aria-live="polite" aria-busy="true">
+          <span className={styles.loadingSpinner} aria-hidden="true" />
+          <h1>Setting the table…</h1>
+          <p>Loading community recipes and your cookbooks.</p>
+        </div>
+      ) : loadError ? (
+        <div className={styles.loadError} role="alert">
+          <p>{loadError}</p>
+          <button type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Try again</button>
+        </div>
+      ) : (
+        <>
       <div className={styles.storeHeading}>
         <div>
           <p className="eyebrow section-eyebrow"><span className="eyebrow-dot" /> COMMUNITY FAVORITES</p>
@@ -45,6 +102,7 @@ export default function RecipeStore({ recipes, cookbooks, onAddRecipe }: RecipeS
       </div>
 
       {notice && <p className="success-notice" role="status">✳ {notice}</p>}
+      {saveError && <p className={styles.errorNotice} role="alert">{saveError}</p>}
 
       <div className={styles.libraryControls}>
         <div className={styles.categoryTabs} role="group" aria-label="Filter store recipes by category">
@@ -80,7 +138,7 @@ export default function RecipeStore({ recipes, cookbooks, onAddRecipe }: RecipeS
                 <p>{recipe.description}</p>
                 <div className={styles.cardActions}>
                   <button className={styles.viewRecipe} type="button" onClick={() => setSelectedRecipe(recipe)}>View recipe <span aria-hidden="true">↗</span></button>
-                  <button className={styles.addRecipe} type="button" onClick={() => setPendingRecipe(recipe)}>＋ Add</button>
+                  <button className={styles.addRecipe} type="button" onClick={() => { setSaveError(''); setPendingRecipe(recipe) }}>＋ Add</button>
                 </div>
               </div>
             </article>
@@ -101,7 +159,7 @@ export default function RecipeStore({ recipes, cookbooks, onAddRecipe }: RecipeS
           onClose={() => setSelectedRecipe(null)}
           onDelete={() => setSelectedRecipe(null)}
           hideDelete
-          onAdd={() => { const recipe = selectedRecipe; setSelectedRecipe(null); setPendingRecipe(recipe) }}
+          onAdd={() => { const recipe = selectedRecipe; setSelectedRecipe(null); setSaveError(''); setPendingRecipe(recipe) }}
         />
       )}
 
@@ -113,19 +171,22 @@ export default function RecipeStore({ recipes, cookbooks, onAddRecipe }: RecipeS
               <button className={styles.close} type="button" aria-label="Close cookbook picker" onClick={() => setPendingRecipe(null)}>×</button>
             </div>
             <p className={styles.pickerCopy}>Choose a cookbook for this recipe.</p>
+            {saveError && <p className={styles.errorNotice} role="alert">{saveError}</p>}
             <div className={styles.cookbookOptions}>
               {cookbooks.map((cookbook) => {
-                const alreadyAdded = cookbook.recipes.some((recipe) => recipe.id === pendingRecipe.id)
+                const alreadyAdded = cookbook.recipes.some((recipe) => recipe.id === pendingRecipe.id || recipe.title === pendingRecipe.title)
                 return (
-                  <button key={cookbook.id} type="button" disabled={alreadyAdded} onClick={() => addToCookbook(cookbook.id)}>
+                  <button key={cookbook.id} type="button" disabled={alreadyAdded || adding} onClick={() => addToCookbook(cookbook.id)}>
                     <span><strong>{cookbook.name}</strong><small>{cookbook.recipes.length} recipes</small></span>
-                    <b>{alreadyAdded ? 'Added' : '＋'}</b>
+                    <b>{adding ? 'Saving…' : alreadyAdded ? 'Added' : '＋'}</b>
                   </button>
                 )
               })}
             </div>
           </section>
         </div>
+      )}
+        </>
       )}
     </section>
   )

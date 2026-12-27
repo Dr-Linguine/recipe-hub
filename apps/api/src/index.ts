@@ -15,7 +15,66 @@ app.get('/api/cookbooks', (_request, response) => {
   response.json(cookbooks)
 })
 
-app.get('/api/recipes', (request, response) => {
+app.post('/api/cookbooks', (request, response) => {
+  const body = asRecord(request.body)
+  if (!body) {
+    response.status(400).json({ error: 'Request body must be a JSON object.' })
+    return
+  }
+
+  const name = nonEmptyString(body.name)
+  const description = typeof body.description === 'string' ? body.description.trim() : ''
+  if (!name) {
+    response.status(400).json({ error: 'A cookbook name is required.' })
+    return
+  }
+  if (cookbooks.some((cookbook) => cookbook.name.toLowerCase() === name.toLowerCase())) {
+    response.status(409).json({ error: 'A cookbook with that name already exists.' })
+    return
+  }
+
+  const id = createCookbookId(name)
+  const cookbook = { id, name, description, createdAt: new Date().toISOString() }
+  cookbooks.push(cookbook)
+  recipesByCookbook.set(id, [])
+  response.status(201).json(cookbook)
+})
+
+app.patch('/api/cookbooks/:cookbookId', (request, response) => {
+  const cookbook = cookbooks.find((item) => item.id === request.params.cookbookId)
+  if (!cookbook) {
+    response.status(404).json({ error: `Cookbook "${request.params.cookbookId}" was not found.` })
+    return
+  }
+
+  const body = asRecord(request.body)
+  const name = body && nonEmptyString(body.name)
+  if (!name) {
+    response.status(400).json({ error: 'A cookbook name is required.' })
+    return
+  }
+  if (cookbooks.some((item) => item.id !== cookbook.id && item.name.toLowerCase() === name.toLowerCase())) {
+    response.status(409).json({ error: 'A cookbook with that name already exists.' })
+    return
+  }
+
+  cookbook.name = name
+  response.json(cookbook)
+})
+
+app.delete('/api/cookbooks/:cookbookId', (request, response) => {
+  const index = cookbooks.findIndex((cookbook) => cookbook.id === request.params.cookbookId)
+  if (index < 0) {
+    response.status(404).json({ error: `Cookbook "${request.params.cookbookId}" was not found.` })
+    return
+  }
+
+  const [deletedCookbook] = cookbooks.splice(index, 1)
+  recipesByCookbook.delete(deletedCookbook.id)
+  response.status(204).end()
+})
+
+app.get('/api/cookbooks/recipes', (request, response) => {
   const cookbookId = request.query.cookbookId
   if (typeof cookbookId !== 'string' || cookbookId.trim() === '') {
     response.status(400).json({ error: 'Query parameter cookbookId is required.' })
@@ -91,6 +150,29 @@ app.post('/api/editRecipe', (request, response) => {
   response.json({ recipe: updatedRecipe })
 })
 
+app.delete('/api/cookbooks/:cookbookId/recipes/:recipeId', (request, response) => {
+  const cookbookId = request.params.cookbookId
+  const recipeId = Number(request.params.recipeId)
+  if (!Number.isInteger(recipeId)) {
+    response.status(400).json({ error: 'A numeric recipe id is required.' })
+    return
+  }
+
+  const recipes = recipesByCookbook.get(cookbookId)
+  if (!recipes) {
+    response.status(404).json({ error: `Cookbook "${cookbookId}" was not found.` })
+    return
+  }
+  const index = recipes.findIndex((recipe) => recipe.id === recipeId)
+  if (index < 0) {
+    response.status(404).json({ error: `Recipe ${recipeId} was not found.` })
+    return
+  }
+
+  recipes.splice(index, 1)
+  response.status(204).end()
+})
+
 app.get('/api/recipe-store/recipes', (_request, response) => {
   response.json(recipeStoreRecipes)
 })
@@ -161,6 +243,14 @@ function isStringArray(value: unknown): value is string[] {
 function nextRecipeId(): number {
   const cookbookIds = [...recipesByCookbook.values()].flatMap((recipes) => recipes.map((recipe) => recipe.id))
   return Math.max(0, ...cookbookIds) + 1
+}
+
+function createCookbookId(name: string): string {
+  const baseId = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cookbook'
+  let id = baseId
+  let suffix = 2
+  while (cookbooks.some((cookbook) => cookbook.id === id)) id = `${baseId}-${suffix++}`
+  return id
 }
 
 function findRecipe(id: number, cookbookId?: string) {

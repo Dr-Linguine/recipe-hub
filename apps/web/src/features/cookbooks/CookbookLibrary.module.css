@@ -1,0 +1,11 @@
+/* Centered cookbook recipe loading and request-error states. */
+.loadState { display: flex; min-height: min(62vh, 590px); flex-direction: column; align-items: center; justify-content: center; padding: 48px 20px; text-align: center; }
+.loadState h1 { margin: 20px 0 8px; color: var(--deep-green); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(27px, 4vw, 38px); font-weight: 500; letter-spacing: -.04em; }
+.loadState p { max-width: 420px; margin: 0 0 22px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.loadStateIcon { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid #e8c9bd; border-radius: 50%; background: #fbefeb; color: #8d3926; font-family: Georgia, 'Times New Roman', serif; font-size: 23px; }
+/* Loading animation and retry button styling. */
+.loadingSpinner { width: 42px; height: 42px; border: 3px solid #dfe7d9; border-top-color: var(--green); border-radius: 50%; animation: cookbook-loading-spin 750ms linear infinite; }
+.primaryLink { display: inline-flex; min-height: 47px; align-items: center; gap: 22px; padding: 0 18px; border: 0; border-radius: 3px; background: var(--green); color: white; font-size: 11px; font-weight: 600; cursor: pointer; transition: background 160ms ease, transform 160ms ease; }
+.primaryLink:hover { background: #244c34; transform: translateY(-2px); }
+@keyframes cookbook-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loadingSpinner { animation: none; } }

@@ -18,7 +18,7 @@ npm run dev:all
 
 Open the local URL printed by Vite in your browser. `npm run dev` starts only the UI; `npm run api:dev` starts only the API. To create production builds for both workspaces, run `npm run build`; use `npm run preview` to preview the UI build.
 
-The starter cookbook and up to two additional cookbooks (three total) are saved in the current browser tab's session storage, including recipes you add. Session storage survives reloads in that tab and is cleared when its browsing session ends. This remains a temporary client-side implementation; the API scaffold below currently exposes only a health check.
+The starter cookbook and up to two additional cookbooks (three total) are saved in the current browser tab's session storage, including recipes you add. Session storage survives reloads in that tab and is cleared when its browsing session ends. This remains a temporary client-side implementation; the API uses in-memory starter data.
 
 ## Repository layout
 
@@ -36,7 +36,7 @@ Build the API with `npm run api:build`; its production entry point is `apps/api/
 
 ## API endpoints (in-memory starter)
 
-- `GET /api/cookbooks` — returns cookbook metadata.
+- `GET /api/cookbooks` — returns all cookbook metadata; pass `?id=my-kitchen` to return one cookbook by ID.
 - `GET /api/recipes?cookbookId=my-kitchen` — requires a cookbook ID and returns that cookbook's recipes.
 - `POST /api/createRecipe` — accepts `cookbookId` plus recipe fields; returns the created recipe with a generated ID.
 - `POST /api/editRecipe` — accepts a recipe `id`, all recipe fields, and optionally `cookbookId` to select the cookbook when IDs could overlap.

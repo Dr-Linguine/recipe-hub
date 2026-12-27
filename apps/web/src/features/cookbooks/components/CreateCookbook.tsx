@@ -44,7 +44,7 @@ export default function CreateCookbook({ onCreate, onCancel }: CreateCookbookPro
       </div>
       {error && <p className={styles.formError} role="alert">{error}</p>}
       <div className="form-actions">
-        <p>This cookbook is saved for this browser session.</p>
+        <p>This cookbook is saved to your recipe collection.</p>
         <div className={styles.formButtonGroup}>
           <button className={styles.cancelButton} type="button" onClick={onCancel}>Cancel</button>
           <button className="add-button" type="submit">Create cookbook <span aria-hidden="true">↗</span></button>
