@@ -18,12 +18,13 @@ npm run dev:all
 
 Open the local URL printed by Vite in your browser. `npm run dev` starts only the UI; `npm run api:dev` starts only the API. To create production builds for both workspaces, run `npm run build`; use `npm run preview` to preview the UI build.
 
-The starter cookbook and up to two additional cookbooks (three total) are saved in the current browser tab's session storage, including recipes you add. Session storage survives reloads in that tab and is cleared when its browsing session ends. This remains a temporary client-side implementation; the API uses in-memory starter data.
+The UI reads and writes cookbook data through the Express API. The API currently keeps data in memory, so changes reset when it restarts. A local MariaDB container configuration is available under `DB/`, but the API has not been connected to it yet.
 
 ## Repository layout
 
 - `apps/web/` — React + Vite UI
 - `apps/api/` — Node.js + TypeScript + Express API
+- `DB/` — local MariaDB Docker Compose and server configuration
 - `packages/shared/` — reserved for shared API contracts once endpoint shapes settle
 
 The repository root is an npm workspace runner. Each app has its own dependencies, configuration, and build scripts.
@@ -33,6 +34,10 @@ The repository root is an npm workspace runner. Each app has its own dependencie
 Run the API on its own with `npm run api:dev`, or run the UI and API together with `npm run dev:all`. Vite proxies `/api/*` to the API at `localhost:3001`, so the UI can call same-origin paths such as `/api/health` during development. Verify the API with `GET /api/health`.
 
 Build the API with `npm run api:build`; its production entry point is `apps/api/dist/index.js` and can be launched with `npm --workspace @recipe-hub/api start`.
+
+## MariaDB (local development)
+
+The database container and initial tables are configured under `DB/`. Follow [DB/README.md](DB/README.md) to create a local `DB/.env` and start it. The Express API still uses in-memory data until database connectivity and migrations are implemented.
 
 ## API endpoints (in-memory starter)
 

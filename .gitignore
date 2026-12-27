@@ -3,3 +3,4 @@ dist
 apps/api/dist
 .DS_Store
 *.local
+DB/.env
