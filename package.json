@@ -4,19 +4,19 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "dev": "npm --workspace @recipe-hub/web run dev",
+    "build": "npm run web:build && npm run api:build",
+    "preview": "npm --workspace @recipe-hub/web run preview",
+    "web:dev": "npm --workspace @recipe-hub/web run dev",
+    "web:build": "npm --workspace @recipe-hub/web run build",
+    "api:dev": "npm --workspace @recipe-hub/api run dev",
+    "api:build": "npm --workspace @recipe-hub/api run build",
+    "dev:all": "concurrently -k \"npm run web:dev\" \"npm run api:dev\""
   },
-  "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
+  "workspaces": [
+    "apps/*"
+  ],
   "devDependencies": {
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.4",
-    "typescript": "~5.7.2",
-    "vite": "^6.0.5"
+    "concurrently": "^9.1.2"
   }
 }
