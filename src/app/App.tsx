@@ -134,7 +134,18 @@ function App() {
           </div>
 
           <div className={styles.welcomeArt} aria-label="Illustration of a bowl of fresh ingredients" role="img">
-            <div className={styles.sunDisc} />
+            <svg className={styles.lemon} viewBox="0 0 240 160" aria-hidden="true">
+              <defs>
+                <linearGradient id="lemon-peel" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#fff39a" />
+                  <stop offset=".48" stopColor="#ffdc51" />
+                  <stop offset="1" stopColor="#efb82f" />
+                </linearGradient>
+              </defs>
+              <path className={styles.lemonBody} d="M18 82C38 73 47 50 89 38c43-13 91 1 133 44-42 43-90 57-133 44-42-12-51-35-71-44Z" />
+              <path className={styles.lemonHighlight} d="M53 72c24-22 60-33 94-30" />
+              <path className={styles.lemonSpeckle} d="M69 92h.1m17 17h.1m22-13h.1m29 19h.1m25-21h.1m17 12h.1m-83-56h.1m39 1h.1" />
+            </svg>
             <div className={styles.artCaption}><span>01</span> MADE, SAVED, SHARED</div>
             <div className={`${styles.ingredient} ${styles.ingredientOne}`}>✳</div>
             <div className={`${styles.ingredient} ${styles.ingredientTwo}`}>✦</div>

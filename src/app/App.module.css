@@ -19,7 +19,10 @@
 .footnoteLine { width: 30px; height: 1px; background: #d4d4c8; }
 
 .welcomeArt { position: relative; min-height: 435px; isolation: isolate; display: grid; place-items: center; overflow: hidden; background: #e8eee3; }
-.sunDisc { position: absolute; top: 39px; right: 48px; z-index: -1; width: 226px; height: 226px; border-radius: 50%; background: #f2cf9e; }
+.lemon { position: absolute; top: 48px; right: 24px; z-index: -1; width: 244px; overflow: visible; transform: rotate(-16deg); filter: drop-shadow(0 12px 12px #b9782b22); }
+.lemonBody { fill: url(#lemon-peel); stroke: #eab832; stroke-width: 1.5; stroke-linejoin: round; }
+.lemonHighlight { fill: none; stroke: #fff9cf; stroke-linecap: round; stroke-width: 4; opacity: .68; }
+.lemonSpeckle { fill: none; stroke: #d7a928; stroke-dasharray: 0 1; stroke-linecap: round; stroke-width: 2; opacity: .48; }
 .artCaption { position: absolute; top: 24px; left: 24px; color: #708071; font-size: 7px; font-weight: 700; letter-spacing: .16em; }
 .artCaption span { margin-right: 8px; color: #c27a4b; }
 .bowlShadow { position: absolute; top: 280px; left: 50%; width: 250px; height: 40px; border-radius: 50%; background: #c8d1c3; transform: translateX(-50%); filter: blur(8px); }
@@ -65,7 +68,7 @@
   .welcomeDescription { max-width: 460px; }
   .welcomeFootnote { margin-top: 29px; }
   .welcomeArt { min-height: 345px; }
-  .sunDisc { width: 190px; height: 190px; }
+  .lemon { top: 40px; right: 12px; width: 190px; }
   .bowl { transform: scale(.82) rotate(-4deg); }
   .bowlShadow { top: 243px; }
 }
