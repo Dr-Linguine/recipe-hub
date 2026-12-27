@@ -6,9 +6,11 @@ type ViewRecipeProps = {
   recipe: Recipe
   onClose: () => void
   onDelete: () => void
+  hideDelete?: boolean
+  onAdd?: () => void
 }
 
-export default function ViewRecipe({ recipe, onClose, onDelete }: ViewRecipeProps) {
+export default function ViewRecipe({ recipe, onClose, onDelete, hideDelete = false, onAdd }: ViewRecipeProps) {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') onClose()
@@ -29,6 +31,7 @@ export default function ViewRecipe({ recipe, onClose, onDelete }: ViewRecipeProp
           <div className={styles.meta}><span>{recipe.category}</span><span>·</span><span>{recipe.minutes} min</span></div>
           <h2 id="view-recipe-title">{recipe.title}</h2>
           <p className={styles.description}>{recipe.description}</p>
+          {recipe.creatorName && <p className={styles.creator}>Shared by {recipe.creatorName}</p>}
           <div className={styles.recipeBody}>
             <section>
               <h3>Ingredients</h3>
@@ -40,7 +43,8 @@ export default function ViewRecipe({ recipe, onClose, onDelete }: ViewRecipeProp
             </section>
           </div>
           <div className={styles.footer}>
-            <button className={styles.deleteButton} type="button" onClick={onDelete}>Delete recipe</button>
+            {!hideDelete && <button className={styles.deleteButton} type="button" onClick={onDelete}>Delete recipe</button>}
+            {onAdd && <button className="add-button" type="button" onClick={onAdd}>Add to cookbook</button>}
             <button className="add-button" type="button" onClick={onClose}>Done</button>
           </div>
         </div>

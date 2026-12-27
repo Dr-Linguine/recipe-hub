@@ -14,6 +14,7 @@
 .meta span:first-child { color: var(--green); font-weight: 700; }
 .content h2 { margin: 10px 0; color: var(--deep-green); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(29px, 5vw, 42px); font-weight: 500; letter-spacing: -.045em; }
 .description { max-width: 600px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.creator { margin: 8px 0 0; color: #6f7d69; font-size: 10px; font-style: italic; }
 .recipeBody { display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 .recipeBody h3 { margin: 0 0 13px; color: var(--deep-green); font-family: Georgia, 'Times New Roman', serif; font-size: 21px; font-weight: 500; }
 .recipeBody ul, .recipeBody ol { display: grid; gap: 10px; margin: 0; padding-left: 18px; color: #626c60; font-size: 11px; line-height: 1.65; }

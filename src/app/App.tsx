@@ -4,11 +4,12 @@ import ConfirmDialog from '../components/ui/ConfirmDialog'
 import CreateCookbook from '../features/cookbooks/components/CreateCookbook'
 import RenameCookbook from '../features/cookbooks/components/RenameCookbook'
 import RecipeBook from '../features/recipes/components/RecipeBook'
-import { defaultCookbook, loadCookbooks } from '../data/cookbooks'
+import RecipeStore from '../features/recipes/components/RecipeStore'
+import { defaultCookbook, loadCookbooks, recipeStoreRecipes } from '../data/cookbooks'
 import type { Cookbook, Recipe } from '../types'
 import styles from './App.module.css'
 
-type Page = 'home' | 'cookbook'
+type Page = 'home' | 'cookbook' | 'store'
 
 function App() {
   const [page, setPage] = useState<Page>('home')
@@ -100,6 +101,14 @@ function App() {
     setCookbookPendingRename(null)
   }
 
+  function addStoreRecipe(cookbookId: string, recipe: Recipe) {
+    setCookbooks((currentCookbooks) => currentCookbooks.map((cookbook) => {
+      if (cookbook.id !== cookbookId) return cookbook
+      if (cookbook.recipes.some((existingRecipe) => existingRecipe.id === recipe.id)) return cookbook
+      return { ...cookbook, recipes: [recipe, ...cookbook.recipes] }
+    }))
+  }
+
   return (
     <main className={styles.appShell}>
       <header className={styles.topbar}>
@@ -110,6 +119,7 @@ function App() {
         <nav className={styles.mainNav} aria-label="Main navigation">
           <button className={page === 'home' ? styles.navCurrent : ''} type="button" onClick={() => { setPage('home'); setFormOpen(false) }}>Home</button>
           <button className={page === 'cookbook' ? styles.navCurrent : ''} type="button" onClick={openCookbook}>My cookbook</button>
+          <button className={page === 'store' ? styles.navCurrent : ''} type="button" onClick={() => { setPage('store'); setFormOpen(false); setCreateCookbookOpen(false) }}>Recipe Store</button>
         </nav>
       </header>
 
@@ -131,7 +141,7 @@ function App() {
             <div className={`${styles.ingredient} ${styles.ingredientThree}`}>●</div>
             <div className={styles.bowlShadow} />
             <div className={styles.bowl}>
-              <div className={styles.bowlRim} />
+              <div className={styles.bowlRimBack} />
               <div className={styles.bowlFill}>
                 <span className={`${styles.leaf} ${styles.leafOne}`} />
                 <span className={`${styles.leaf} ${styles.leafTwo}`} />
@@ -141,8 +151,9 @@ function App() {
                 <span className={`${styles.herb} ${styles.herbOne}`}>✳</span>
                 <span className={`${styles.herb} ${styles.herbTwo}`}>✳</span>
               </div>
+              <div className={styles.bowlRimFront} />
             </div>
-            <div className={styles.artStamp}><span>GOOD<br />THINGS<br /><i>GROW</i></span></div>
+            <div className={styles.artStamp}><span>TASTY<br />FOOD<br /><i>RECIPES</i></span></div>
             <div className={styles.artNote}>a collection<br />of favorites</div>
           </div>
 
@@ -151,7 +162,7 @@ function App() {
             <span className="strip-detail">MADE WITH A PINCH OF LOVE</span>
           </footer>
         </section>
-      ) : (
+      ) : page === 'cookbook' ? (
         <>
           <CookbookSelector
             cookbooks={cookbooks}
@@ -189,6 +200,12 @@ function App() {
             onCancel={() => setCookbookPendingRename(null)}
           />}
         </>
+      ) : (
+        <RecipeStore
+          recipes={recipeStoreRecipes}
+          cookbooks={cookbooks}
+          onAddRecipe={addStoreRecipe}
+        />
       )}
     </main>
   )

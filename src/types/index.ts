@@ -8,6 +8,7 @@ export type Recipe = {
   method: string[]
   art: string
   symbol: string
+  creatorName?: string
 }
 
 export type Cookbook = {
