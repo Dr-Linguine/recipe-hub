@@ -1,0 +1,2 @@
+# This directory is an example bind-mount location for MariaDB data.
+# Docker creates and manages database files here at runtime.

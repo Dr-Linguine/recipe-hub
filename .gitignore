@@ -4,3 +4,5 @@ apps/api/dist
 .DS_Store
 *.local
 DB/.env
+DB/data/mariadb/*
+!DB/data/mariadb/.gitkeep
